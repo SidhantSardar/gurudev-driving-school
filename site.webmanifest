@@ -1,0 +1,21 @@
+{
+  "name": "श्री गुरुदेव मोटर ड्रायव्हिंग स्कूल, शेगाव",
+  "short_name": "श्री गुरुदेव",
+  "lang": "mr",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#F4F3F1",
+  "theme_color": "#0B0B0C",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
