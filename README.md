@@ -5,6 +5,8 @@ publish it with GitHub Pages (or any static host). There is nothing to install o
 
 Live address used for link previews: https://www.sidhantsardar.com/gurudev-driving-school/
 
+Search engines: hidden. The page is marked `noindex` and there is no sitemap. To let Google list it, run `python3 -E tools/build_site.py --show` and push.
+
 ## Publish on GitHub Pages
 
 1. Create a new repository on GitHub and upload the contents of this folder to it
@@ -32,7 +34,7 @@ WhatsApp remembers old previews for a while, so add `?v=2` to the link if you ch
 | `images/` | Photos as WebP, plus `og-share.jpg`, the picture shown when the link is shared |
 | `videos/` | Three short clips for the Activities page |
 | `favicon.svg`, `apple-touch-icon.png`, `icon-*.png`, `site.webmanifest` | Browser and home-screen icons |
-| `robots.txt`, `sitemap.xml`, `404.html`, `.nojekyll` | Housekeeping for search engines and GitHub Pages |
+| `robots.txt`, `sitemap.xml`, `404.html`, `.nojekyll` | Housekeeping for search engines and GitHub Pages (no `sitemap.xml` while the site is hidden) |
 
 ## Changing the site
 
