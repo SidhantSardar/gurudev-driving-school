@@ -68,6 +68,14 @@
   }
   updateWa();
   var pickBtns = $all('.pick-btn'), pickHint = document.getElementById('pickHint'), heroCall = document.getElementById('heroCall');
+
+  /* phones: the header call button stays out of the way while the hero's call button is visible */
+  var hdrEl = document.querySelector('.hdr');
+  if (hdrEl && heroCall && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      hdrEl.classList.toggle('cta-in-view', es[es.length - 1].isIntersecting);
+    }, {rootMargin:'-64px 0px 0px 0px'}).observe(heroCall);
+  }
   function renderPick(){
     pickBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-pick') === PICK ? 'true' : 'false'); });
     if (pickHint) pickHint.textContent = PICK ? t('छान! आता थेट कॉल करा किंवा WhatsApp वर विचारा.', 'Great! Now call us, or ask on WhatsApp.') : '';
@@ -264,6 +272,7 @@
       if (i === hit) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
       b.parentNode.classList.toggle('done', i < hit);
     });
+    $all('[data-stop]').forEach(function(sec){ sec.classList.toggle('stop-now', sec.id === id); });
     var strip = rbtns[hit].closest('.wrap');
     if (strip && strip.scrollWidth > strip.clientWidth){
       strip.scrollTo({left: Math.max(0, rbtns[hit].parentNode.offsetLeft - 60), behavior: REDUCE ? 'auto' : 'smooth'});
@@ -290,7 +299,7 @@
         var el = e.target;
         shown.unobserve(el);
         el.classList.add('in');
-        setTimeout(function(){ el.classList.remove('reveal', 'in'); el.style.removeProperty('--d'); }, 1100);
+        setTimeout(function(){ el.classList.remove('reveal', 'in'); el.style.removeProperty('--d'); }, 1500);
       });
     }, {rootMargin: '0px 0px -8% 0px'});
     $all('[data-page="home"] .sec-head, [data-page="home"] .vframe, [data-page="home"] .creds li, [data-page="home"] .villain, [data-page="home"] .stake-list li, [data-page="home"] .step, [data-page="home"] .end, [data-page="home"] .rv-slider').forEach(function(el){
@@ -300,6 +309,38 @@
       shown.observe(el);
     });
   }
+
+  /* ---- scrolling: the header steps aside going down and returns going up;
+          the journey strip fills as you go; the learner's car drives forward ---- */
+  var rootEl = document.documentElement, hdrBar = document.querySelector('.hdr');
+  var routeFill = document.querySelector('.route-bar i'), stopSecs = $all('[data-stop]');
+  var roadEl = document.querySelector('.roadstrip'), carEl = roadEl && roadEl.querySelector('.car');
+  var lastY = window.pageYOffset || 0, away = false, ticking = false;
+  function setAway(v){ if (v !== away){ away = v; rootEl.classList.toggle('hdr-away', v); } }
+  function onScroll(){
+    ticking = false;
+    var y = window.pageYOffset || 0, d = y - lastY, vh = window.innerHeight;
+    if (y < 90 || menuBtn.getAttribute('aria-expanded') === 'true') setAway(false);
+    else if (d > 6) setAway(true);
+    else if (d < -6) setAway(false);
+    if (Math.abs(d) > 6 || y < 90) lastY = y;
+    if (routeFill && stopSecs.length && stopSecs[0].offsetParent){
+      var end = stopSecs[stopSecs.length - 1].getBoundingClientRect().bottom + y - vh;
+      routeFill.style.transform = 'scaleX(' + Math.max(0, Math.min(1, y / Math.max(1, end))).toFixed(4) + ')';
+    }
+    if (carEl && !REDUCE && roadEl.offsetParent){
+      var r = roadEl.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh){
+        var t = 1 - Math.max(0, Math.min(1, (r.top - 70) / Math.max(1, vh - r.height - 70)));
+        var gap = Math.min(180, Math.max(16, r.width * .12));   /* the car's left offset, as in the stylesheet */
+        carEl.style.transform = 'translateX(' + (t * Math.max(0, r.width - 118 - 2 * gap)).toFixed(1) + 'px)';
+      }
+    }
+  }
+  window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; window.requestAnimationFrame(onScroll); } }, {passive: true});
+  window.addEventListener('resize', onScroll);
+  if (hdrBar) hdrBar.addEventListener('focusin', function(){ setAway(false); });
+  onScroll();
 
   /* ---- enquiry form -> WhatsApp message ---- */
   var form = document.getElementById('enq');

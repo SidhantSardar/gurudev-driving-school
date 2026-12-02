@@ -30,7 +30,7 @@ WhatsApp remembers old previews for a while, so add `?v=2` to the link if you ch
 | `css/site.css` | Styles |
 | `js/site.js` | Menu, sliders, language switch, quiz, enquiry form |
 | `i18n/en.js` | English text, loaded only when a visitor switches to English |
-| `fonts/` | IBM Plex Sans Devanagari (400, 600, 700), open licence |
+| `fonts/` | Noto Sans Devanagari (variable, all weights), open licence |
 | `images/` | Photos as WebP, plus `og-share.jpg`, the picture shown when the link is shared |
 | `videos/` | Three short clips for the Activities page |
 | `favicon.svg`, `apple-touch-icon.png`, `icon-*.png`, `site.webmanifest` | Browser and home-screen icons |
