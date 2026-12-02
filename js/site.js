@@ -6,6 +6,17 @@
   function t(m, e){ return LANG === 'en' ? e : m; }
   function $all(sel, el){ return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
   var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* small screens: the review card leaves the hero and sits under the journey strip,
+     so the first screen ends on the road and the journey */
+  (function(){
+    var card = document.querySelector('.sir-card'), band = document.getElementById('cardBand'), grid = document.querySelector('.hero-grid');
+    if (!card || !band || !grid || !window.matchMedia) return;
+    var mq = window.matchMedia('(max-width:1020px)');   /* same width at which the hero becomes one column */
+    function place(){ (mq.matches ? band : grid).appendChild(card); }
+    place();
+    if (mq.addEventListener) mq.addEventListener('change', place); else if (mq.addListener) mq.addListener(place);
+  })();
   var WA = 'https://wa.me/919823631591?text=';
   var DEFAULT_MSG = 'नमस्कार कुकडे सर, मला ड्रायव्हिंग प्रशिक्षणाबद्दल माहिती हवी आहे.';
   var DEFAULT_MSG_EN = 'Hello Kukade sir, I would like to know about driving lessons.';
@@ -262,21 +273,43 @@
     $all('.beat-d').forEach(function(d){ d.removeAttribute('open'); });
   }
 
-  /* ---- the journey: route strip follows the scroll ---- */
+  /* ---- the journey is one road: the learner's car drives from sign to sign as the page
+          scrolls, and each sign lights up when the car reaches it ---- */
   var rbtns = $all('.route-stops button');
-  function setStop(id){
-    var hit = -1;
-    rbtns.forEach(function(b, i){ if (b.getAttribute('data-goto') === id) hit = i; });
-    if (hit < 0) return;
+  var stopSecs = rbtns.map(function(b){ return document.getElementById(b.getAttribute('data-goto')); });
+  var laneEl = document.querySelector('.route-lane');
+  var routeFill = laneEl && laneEl.querySelector('.route-fill'), routeCar = laneEl && laneEl.querySelector('.route-car');
+  var stopAt = -1, journey = 0;
+  function setStop(hit){
+    if (hit === stopAt) return;
+    stopAt = hit;
     rbtns.forEach(function(b, i){
       if (i === hit) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
       b.parentNode.classList.toggle('done', i < hit);
     });
-    $all('[data-stop]').forEach(function(sec){ sec.classList.toggle('stop-now', sec.id === id); });
-    var strip = rbtns[hit].closest('.wrap');
-    if (strip && strip.scrollWidth > strip.clientWidth){
-      strip.scrollTo({left: Math.max(0, rbtns[hit].parentNode.offsetLeft - 60), behavior: REDUCE ? 'auto' : 'smooth'});
-    }
+    stopSecs.forEach(function(sec, i){ if (sec) sec.classList.toggle('stop-now', i === hit); });
+  }
+  function placeCar(){
+    if (!laneEl || !routeCar || !rbtns.length || !laneEl.offsetParent) return;
+    var k = Math.min(rbtns.length - 1, Math.floor(journey)), f = journey - k;
+    var base = laneEl.getBoundingClientRect().left;
+    function cx(i){ var r = rbtns[i].querySelector('.shield').getBoundingClientRect(); return r.left + r.width / 2 - base; }
+    var x = cx(k);
+    if (f > 0 && k < rbtns.length - 1) x += (cx(k + 1) - x) * f;
+    routeCar.style.transform = 'translateX(' + (x - routeCar.getBoundingClientRect().width / 2).toFixed(1) + 'px)';
+    routeFill.style.transform = 'scaleX(' + Math.max(0, Math.min(1, x / Math.max(1, laneEl.offsetWidth))).toFixed(4) + ')';
+  }
+  function trackJourney(y, vh){
+    if (!stopSecs.length || !stopSecs[0] || !stopSecs[0].offsetParent) return;
+    var line = y + vh * .45;                       /* a section counts as reached when its top passes this line */
+    var tops = stopSecs.map(function(sec){ return sec.getBoundingClientRect().top + y; });
+    tops[0] = Math.min(vh * .45, tops[1] - 1);     /* so the car starts exactly at the first sign */
+    var k = 0;
+    while (k < tops.length - 1 && line >= tops[k + 1]) k++;
+    var f = k < tops.length - 1 ? Math.max(0, Math.min(1, (line - tops[k]) / Math.max(1, tops[k + 1] - tops[k]))) : 0;
+    journey = k + f;
+    setStop(k);
+    placeCar();
   }
   rbtns.forEach(function(b){
     b.addEventListener('click', function(){
@@ -284,11 +317,10 @@
       if (el) el.scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth', block: 'start'});
     });
   });
-  if ('IntersectionObserver' in window && rbtns.length){
-    var spy = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting) setStop(e.target.id); });
-    }, {rootMargin: '-45% 0px -50% 0px'});
-    $all('[data-stop]').forEach(function(s){ spy.observe(s); });
+  /* a sign's name opening or closing moves the signs, so keep the car on its spot */
+  if ('ResizeObserver' in window && rbtns.length){
+    var roadWatch = new ResizeObserver(placeCar);
+    rbtns.forEach(function(b){ roadWatch.observe(b); });
   }
 
   /* ---- sections ease in as they arrive ---- */
@@ -310,11 +342,9 @@
     });
   }
 
-  /* ---- scrolling: the header steps aside going down and returns going up;
-          the journey strip fills as you go; the learner's car drives forward ---- */
+  /* ---- scrolling: the header steps aside going down and returns going up,
+          and the car on the journey road follows the page ---- */
   var rootEl = document.documentElement, hdrBar = document.querySelector('.hdr');
-  var routeFill = document.querySelector('.route-bar i'), stopSecs = $all('[data-stop]');
-  var roadEl = document.querySelector('.roadstrip'), carEl = roadEl && roadEl.querySelector('.car');
   var lastY = window.pageYOffset || 0, away = false, ticking = false;
   function setAway(v){ if (v !== away){ away = v; rootEl.classList.toggle('hdr-away', v); } }
   function onScroll(){
@@ -324,18 +354,7 @@
     else if (d > 6) setAway(true);
     else if (d < -6) setAway(false);
     if (Math.abs(d) > 6 || y < 90) lastY = y;
-    if (routeFill && stopSecs.length && stopSecs[0].offsetParent){
-      var end = stopSecs[stopSecs.length - 1].getBoundingClientRect().bottom + y - vh;
-      routeFill.style.transform = 'scaleX(' + Math.max(0, Math.min(1, y / Math.max(1, end))).toFixed(4) + ')';
-    }
-    if (carEl && !REDUCE && roadEl.offsetParent){
-      var r = roadEl.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < vh){
-        var t = 1 - Math.max(0, Math.min(1, (r.top - 70) / Math.max(1, vh - r.height - 70)));
-        var gap = Math.min(180, Math.max(16, r.width * .12));   /* the car's left offset, as in the stylesheet */
-        carEl.style.transform = 'translateX(' + (t * Math.max(0, r.width - 118 - 2 * gap)).toFixed(1) + 'px)';
-      }
-    }
+    trackJourney(y, vh);
   }
   window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; window.requestAnimationFrame(onScroll); } }, {passive: true});
   window.addEventListener('resize', onScroll);

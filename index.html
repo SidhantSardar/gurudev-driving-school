@@ -119,8 +119,8 @@
           <p class="pick-hint" id="pickHint" aria-live="polite"></p>
         </div>
         <div class="cta-row">
-          <a class="btn btn-signal" id="heroCall" href="tel:+919823631591" data-i18n="home.10"><svg class="i"><use href="#i-phone"/></svg>कॉल करा · 098236 31591</a>
-          <a class="btn btn-road" data-wa href="https://wa.me/919823631591" target="_blank" rel="noopener" data-i18n="home.11"><svg class="i"><use href="#i-chat"/></svg>WhatsApp वर चौकशी</a>
+          <a class="btn btn-signal" id="heroCall" href="tel:+919823631591" data-i18n="home.10"><svg class="i"><use href="#i-phone"/></svg><span>कॉल करा<span class="xl"> · 098236 31591</span></span></a>
+          <a class="btn btn-road" data-wa href="https://wa.me/919823631591" target="_blank" rel="noopener" data-i18n="home.11"><svg class="i"><use href="#i-chat"/></svg><span>WhatsApp<span class="xl"> वर चौकशी</span></span></a>
         </div>
         <p class="fee-note" data-i18n="home.154">शुल्क आणि बॅचची वेळ एका कॉलवर कळेल.</p>
         <a class="g-rating" href="https://maps.app.goo.gl/A2DBXXAndweFYLxq6" target="_blank" rel="noopener" data-i18n="home.12"><span class="g-badge"><svg class="g-logo" aria-hidden="true"><use href="#g-logo"/></svg></span><span class="g-txt"><span class="g-top"><b>४.१</b><span class="stars" aria-hidden="true">★★★★☆</span></span><small>Google वरील १५ अभिप्राय</small></span></a>
@@ -139,17 +139,10 @@
           <div class="slider-track">
             <figure class="slide">
               <img class="zoomable" src="images/review-dhananjay.webp" width="710" height="352" decoding="async" alt="Dhananjay Yadav यांचा Google Maps वरील ५ तारे अभिप्राय (स्क्रीनशॉट)" data-i18n-attrs="alt:home.149">
-              <figcaption class="trans" data-i18n="home.16">“कुकडे सर अतिशय अनुभवी आणि उत्तम शिक्षक आहेत. पहिल्या दिवसापासूनच तुम्हाला गाडी चालवायला मिळते.”</figcaption>
             </figure>
             <figure class="slide">
               <img class="zoomable" src="images/review-santoshi.webp" width="710" height="235" decoding="async" alt="santoshi khond यांचा Google Maps वरील ५ तारे अभिप्राय (स्क्रीनशॉट)" data-i18n-attrs="alt:home.148" loading="lazy">
-              <figcaption class="trans" data-i18n="home.155">“प्रशिक्षक उत्तम प्रशिक्षित आहेत आणि अनुभव छान होता. मला खूप आवडलं.”</figcaption>
             </figure>
-            <div class="slide slide-names">
-              <span class="stars" aria-hidden="true">★★★★★</span>
-              <b data-i18n="home.156">११ विद्यार्थ्यांनी Google वर ५ तारे दिले आहेत</b>
-              <div class="names"><span>Yash Unhale</span><span>Shivshankar Unhale</span><span>Nishant More</span><span>Vaishnavi Daberao</span><span>Shubham Jawanjal</span><span>Rajendra Sontakke</span><span>Mangesh Pandao</span><span>Shabnam Shaikh</span></div>
-            </div>
           </div>
           <div class="slider-ui">
             <div class="slider-dots"></div>
@@ -157,41 +150,27 @@
             <button type="button" class="sl-btn" data-next aria-label="पुढील अभिप्राय" data-i18n-attrs="aria-label:g.38"><svg class="i"><use href="#i-arrow"/></svg></button>
           </div>
         </div>
-        <div class="proof-foot">
-          <span class="proof-cap" data-i18n="home.147"><svg class="g-logo" aria-hidden="true"><use href="#g-logo"/></svg><b>Google Maps वरील मूळ अभिप्राय</b></span>
-          <a class="more" href="#reviews" data-i18n="home.177">सर्व पहा <svg class="i"><use href="#i-arrow"/></svg></a>
-        </div>
       </aside>
     </div>
 
-    <div class="roadstrip" aria-hidden="true">
-      <div class="kerb"></div>
-      <div class="lane"></div>
-      <svg class="car" viewBox="0 0 120 50">
-        <path d="M8 35 14 23q3-6 10-7l22-2q8-1 14 3l14 8 26 3q10 1 12 7v3q0 2-2 2H10q-2 0-2-2z" fill="var(--signal)"/>
-        <path d="M26 19.5 44 18l2 8.5H22.5z" fill="var(--road-ink)" opacity=".85"/>
-        <path d="M50 18q6 0 10 2.6l8.5 5.9H52z" fill="var(--road-ink)" opacity=".85"/>
-        <rect x="101" y="30" width="10" height="8.5" rx="1" fill="var(--sign-white)"/>
-        <text x="106" y="37.2" font-size="7.5" font-family="Arial,Helvetica,sans-serif" font-weight="700" fill="var(--sign-red)" text-anchor="middle">L</text>
-        <circle cx="30" cy="41" r="7.5" fill="var(--road)"/><circle cx="30" cy="41" r="3" fill="var(--road-muted)"/>
-        <circle cx="92" cy="41" r="7.5" fill="var(--road)"/><circle cx="92" cy="41" r="3" fill="var(--road-muted)"/>
-      </svg>
-    </div>
   </section>
 
   <nav class="route" aria-label="तुमचा प्रवास" data-i18n-attrs="aria-label:home.157">
     <div class="wrap">
       <span class="route-title" data-i18n="home.158">तुमचा प्रवास</span>
+      <div class="route-road">
       <ol class="route-stops">
-        <li><button type="button" data-goto="s-you" aria-current="step"><span class="shield" style="--n:1" aria-hidden="true"></span><span data-i18n="home.159">तुम्ही</span></button></li>
-        <li><button type="button" data-goto="s-guide"><span class="shield" style="--n:2" aria-hidden="true"></span><span data-i18n="home.160">मार्गदर्शक</span></button></li>
-        <li><button type="button" data-goto="s-villains"><span class="shield" style="--n:3" aria-hidden="true"></span><span data-i18n="home.161">अडथळे</span></button></li>
-        <li><button type="button" data-goto="s-plan"><span class="shield" style="--n:4" aria-hidden="true"></span><span data-i18n="home.162">प्लॅन</span></button></li>
-        <li><button type="button" data-goto="s-ends"><span class="shield" style="--n:5" aria-hidden="true"></span><span data-i18n="home.163">यश</span></button></li>
+        <li><button type="button" data-goto="s-you" aria-current="step"><span class="shield" style="--n:1" aria-hidden="true"></span><span class="lbl" data-i18n="home.159">तुम्ही</span></button></li>
+        <li><button type="button" data-goto="s-guide"><span class="shield" style="--n:2" aria-hidden="true"></span><span class="lbl" data-i18n="home.160">मार्गदर्शक</span></button></li>
+        <li><button type="button" data-goto="s-villains"><span class="shield" style="--n:3" aria-hidden="true"></span><span class="lbl" data-i18n="home.161">अडथळे</span></button></li>
+        <li><button type="button" data-goto="s-plan"><span class="shield" style="--n:4" aria-hidden="true"></span><span class="lbl" data-i18n="home.162">प्लॅन</span></button></li>
+        <li><button type="button" data-goto="s-ends"><span class="shield" style="--n:5" aria-hidden="true"></span><span class="lbl" data-i18n="home.163">यश</span></button></li>
       </ol>
+      <div class="route-lane" aria-hidden="true"><i class="route-fill"></i><svg class="route-car" viewBox="0 0 120 50"><path d="M8 35 14 23q3-6 10-7l22-2q8-1 14 3l14 8 26 3q10 1 12 7v3q0 2-2 2H10q-2 0-2-2z" fill="var(--signal)"/><path d="M26 19.5 44 18l2 8.5H22.5z" fill="var(--road-ink)" opacity=".85"/><path d="M50 18q6 0 10 2.6l8.5 5.9H52z" fill="var(--road-ink)" opacity=".85"/><rect x="101" y="30" width="10" height="8.5" rx="1" fill="var(--sign-white)"/><text x="106" y="37.2" font-size="7.5" font-family="Arial,Helvetica,sans-serif" font-weight="700" fill="var(--sign-red)" text-anchor="middle">L</text><circle cx="30" cy="41" r="7.5" fill="var(--road)"/><circle cx="30" cy="41" r="3" fill="var(--road-muted)"/><circle cx="92" cy="41" r="7.5" fill="var(--road)"/><circle cx="92" cy="41" r="3" fill="var(--road-muted)"/></svg></div>
+      </div>
     </div>
-    <span class="route-bar" aria-hidden="true"><i></i></span>
   </nav>
+  <div class="card-band" id="cardBand"></div>
 
   <section class="sec alt guide" id="s-guide" data-stop aria-labelledby="guide-h">
     <div class="wrap guide-grid">
